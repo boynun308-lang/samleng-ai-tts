@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="km" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សំឡេង AI — កម្មវិធីអានអក្សរសំឡេងពីរោះ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="3" y="10" width="3" height="8" rx="1.5" fill="currentColor" />
+            <rect x="8.5" y="5" width="3" height="18" rx="1.5" fill="currentColor" />
+            <rect x="14" y="2" width="3" height="24" rx="1.5" fill="currentColor" />
+            <rect x="19.5" y="7" width="3" height="14" rx="1.5" fill="currentColor" />
+            <rect x="25" y="11" width="3" height="6" rx="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">សំឡេង AI</h1>
+          <p class="brand-sub" data-i18n="appSub">Paste អត្ថបទ ហើយស្តាប់សំឡេងពីរោះធម្មជាតិ</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="icon-pill" title="Switch UI Language">
+          <span class="pill-dot"></span>
+          <span id="langToggleText">ខ្មែរ / EN</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <svg id="iconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Editor & Controls -->
+    <section class="editor-column">
+      <div class="card editor-card">
+        <!-- Quick Toolbar -->
+        <div class="editor-toolbar">
+          <div class="toolbar-left">
+            <button id="pasteAndReadBtn" class="btn btn-accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="2" width="6" height="4" rx="1" />
+                <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+                <polygon points="10 11 16 14.5 10 18 10 11" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="pasteAndRead">Paste & អានភ្លាម</span>
+            </button>
+
+            <label class="switch-label" title="Automatically read whenever you press Ctrl+V">
+              <input type="checkbox" id="autoReadOnPaste" checked />
+              <span class="switch-track"></span>
+              <span class="switch-text" data-i18n="autoReadPaste">អានស្វ័យប្រវត្តិពេល Paste</span>
+            </label>
+          </div>
+
+          <div class="toolbar-right">
+            <button id="sampleBtn" class="btn btn-ghost" title="Insert sample text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z" />
+              </svg>
+              <span data-i18n="sample">អត្ថបទគំរូ</span>
+            </button>
+            <button id="clearBtn" class="btn btn-ghost btn-danger-hover" title="Clear text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+              <span data-i18n="clear">សម្អាត</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Textarea -->
+        <div class="textarea-wrap">
+          <textarea
+            id="textInput"
+            placeholder="Paste ឬវាយអត្ថបទនៅទីនេះ... វានឹងអានអោយអ្នកស្តាប់ដោយសំឡេងពីរោះធម្មជាតិ 🎧&#10;&#10;Tip: ចុច Ctrl+V ដើម្បី Paste ហើយវានឹងអានដោយស្វ័យប្រវត្តិ!"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <!-- Stats & Status -->
+        <div class="editor-footer">
+          <div class="stats-group">
+            <span class="stat-chip">
+              <span id="charCount">0</span> <span data-i18n="chars">តួអក្សរ</span>
+            </span>
+            <span class="stat-chip">
+              <span id="estTime">0s</span> <span data-i18n="estDuration">រយៈពេលប៉ាន់ស្មាន</span>
+            </span>
+            <span id="detectedBadge" class="stat-chip badge-lang hidden">ខ្មែរ</span>
+          </div>
+
+          <div class="action-buttons">
+            <button id="downloadBtn" class="btn btn-secondary" disabled title="Download MP3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span data-i18n="downloadMp3">ទាញយក MP3</span>
+            </button>
+
+            <button id="speakBtn" class="btn btn-primary">
+              <span class="btn-spinner hidden" id="speakSpinner"></span>
+              <svg id="speakIcon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              <span id="speakBtnText" data-i18n="readAloud">អានអត្ថបទ</span>
+              <kbd class="kbd-hint">Ctrl+↵</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent History -->
+      <div class="card history-card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 15" />
+            </svg>
+            <h2 data-i18n="recentHistory">ប្រវត្តិអានថ្មីៗ</h2>
+          </div>
+          <button id="clearHistoryBtn" class="text-btn" data-i18n="clearAll">លុបទាំងអស់</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-hint" data-i18n="noHistory">មិនទាន់មានប្រវត្តិអាននៅឡើយទេ — សាកល្បង Paste អត្ថបទខាងលើ!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Voice Studio Settings -->
+    <aside class="sidebar-column">
+      <!-- Voice Selector -->
+      <div class="card voice-card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8" />
+            </svg>
+            <h2 data-i18n="chooseVoice">ជ្រើសរើសសំឡេង</h2>
+          </div>
+          <label class="switch-label compact" title="Auto-select matching language voice">
+            <input type="checkbox" id="autoDetectLang" checked />
+            <span class="switch-track"></span>
+            <span class="switch-text" data-i18n="autoLang">ស្វ័យប្រវត្តិ</span>
+          </label>
+        </div>
+
+        <!-- Language Filter Tabs -->
+        <div class="lang-pills" id="langPills">
+          <button class="lang-pill active" data-lang="all" data-i18n="allLangs">ទាំងអស់</button>
+          <button class="lang-pill" data-lang="km">ខ្មែរ</button>
+          <button class="lang-pill" data-lang="en">EN</button>
+          <button class="lang-pill" data-lang="th">ไทย</button>
+          <button class="lang-pill" data-lang="zh">中文</button>
+          <button class="lang-pill" data-lang="ja">日本語</button>
+          <button class="lang-pill" data-lang="ko">한국어</button>
+          <button class="lang-pill" data-lang="vi">VI</button>
+          <button class="lang-pill" data-lang="fr">FR</button>
+        </div>
+
+        <!-- Voice Grid -->
+        <div id="voiceList" class="voice-list"></div>
+      </div>
+
+      <!-- Sound Tuning -->
+      <div class="card tuning-card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <circle cx="4" cy="12" r="2" />
+              <circle cx="12" cy="10" r="2" />
+              <circle cx="20" cy="14" r="2" />
+            </svg>
+            <h2 data-i18n="voiceTuning">កែសម្រួលសំឡេង</h2>
+          </div>
+          <button id="resetTuningBtn" class="text-btn" data-i18n="reset">កំណត់ឡើងវិញ</button>
+        </div>
+
+        <!-- Speed -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="rateSlider" data-i18n="speed">ល្បឿនអាន</label>
+            <span class="slider-val" id="rateValue">1.0x</span>
+          </div>
+          <input type="range" id="rateSlider" min="0.5" max="1.8" step="0.05" value="1.0" />
+          <div class="preset-chips">
+            <button class="preset-chip" data-rate="0.85">0.85x</button>
+            <button class="preset-chip active" data-rate="1.0">1.0x</button>
+            <button class="preset-chip" data-rate="1.15">1.15x</button>
+            <button class="preset-chip" data-rate="1.3">1.3x</button>
+          </div>
+        </div>
+
+        <!-- Pitch -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="pitchSlider" data-i18n="pitch">កម្រិតសំឡេង (Pitch)</label>
+            <span class="slider-val" id="pitchValue">0 Hz</span>
+          </div>
+          <input type="range" id="pitchSlider" min="-15" max="15" step="1" value="0" />
+          <div class="slider-labels">
+            <span data-i18n="pitchDeep">ធ្ងន់</span>
+            <span data-i18n="pitchNormal">ធម្មតា</span>
+            <span data-i18n="pitchBright">ស្រួយ</span>
+          </div>
+        </div>
+
+        <!-- Volume -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="volumeSlider" data-i18n="volume">កម្រិតឮ</label>
+            <span class="slider-val" id="volumeValue">100%</span>
+          </div>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Floating Studio Audio Player Dock -->
+  <div id="playerDock" class="player-dock hidden">
+    <div class="player-inner">
+      <div class="player-controls">
+        <button id="rewindBtn" class="player-icon-btn" title="-5s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" />
+          </svg>
+        </button>
+
+        <button id="playPauseBtn" class="play-circle-btn" title="Play / Pause">
+          <svg id="dockPlayIcon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg id="dockPauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+        </button>
+
+        <button id="forwardBtn" class="player-icon-btn" title="+5s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />
+          </svg>
+        </button>
+
+        <button id="stopBtn" class="player-icon-btn" title="Stop">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Visualizer + Progress -->
+      <div class="player-center">
+        <div class="player-meta">
+          <span id="nowPlayingVoice" class="now-voice">ស្រីមុំ (Sreymom)</span>
+          <canvas id="visualizer" width="220" height="28"></canvas>
+          <span class="time-display">
+            <span id="currentTime">0:00</span> / <span id="totalTime">0:00</span>
+          </span>
+        </div>
+        <div class="progress-wrap">
+          <input type="range" id="seekSlider" min="0" max="100" step="0.1" value="0" />
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button id="dockDownloadBtn" class="player-icon-btn" title="Download MP3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <audio id="audioPlayer" crossorigin="anonymous"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
