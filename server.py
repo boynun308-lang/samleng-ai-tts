@@ -386,9 +386,35 @@ async def handle_tts(request: web.Request) -> web.Response:
     )
 
 
+@web.middleware
+async def cors_middleware(request: web.Request, handler):
+    if request.method == "OPTIONS":
+        resp = web.Response(status=204)
+    else:
+        resp = await handler(request)
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    resp.headers["Access-Control-Expose-Headers"] = "X-Voice-Used, X-Char-Count"
+    return resp
+
+
+async def handle_manifest(_request: web.Request) -> web.FileResponse:
+    return web.FileResponse(STATIC_DIR / "manifest.json")
+
+
+async def handle_sw(_request: web.Request) -> web.FileResponse:
+    return web.FileResponse(
+        STATIC_DIR / "sw.js",
+        headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"},
+    )
+
+
 def create_app() -> web.Application:
-    app = web.Application(client_max_size=1024 * 1024 * 2)
+    app = web.Application(client_max_size=1024 * 1024 * 2, middlewares=[cors_middleware])
     app.router.add_get("/", handle_index)
+    app.router.add_get("/manifest.json", handle_manifest)
+    app.router.add_get("/sw.js", handle_sw)
     app.router.add_get("/api/health", handle_health)
     app.router.add_get("/api/voices", handle_voices)
     app.router.add_post("/api/detect", handle_detect)

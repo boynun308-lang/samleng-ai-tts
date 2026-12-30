@@ -1,0 +1,20 @@
+{
+  "appId": "com.samlengai.tts",
+  "appName": "Samleng AI",
+  "webDir": "../static",
+  "server": {
+    "url": "https://samleng-ai-tts.onrender.com",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#090c14",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#090c14"
+    }
+  }
+}

@@ -2,6 +2,7 @@ const I18N = {
   km: {
     appTitle: "សំឡេង AI",
     appSub: "Paste អត្ថបទ ហើយស្តាប់សំឡេងពីរោះធម្មជាតិ",
+    installApp: "ដំឡើង App",
     pasteAndRead: "Paste & អានភ្លាម",
     autoReadPaste: "អានស្វ័យប្រវត្តិពេល Paste",
     sample: "អត្ថបទគំរូ",
@@ -36,6 +37,7 @@ const I18N = {
   en: {
     appTitle: "Samleng AI",
     appSub: "Paste any text and listen with natural Neural voices",
+    installApp: "Install App",
     pasteAndRead: "Paste & Read",
     autoReadPaste: "Auto-read on Paste",
     sample: "Sample",
@@ -74,6 +76,13 @@ const SAMPLES = [
   "Welcome to Samleng AI! Simply paste any article, story, or note right here, and enjoy listening to it in a smooth, expressive neural voice. You can adjust speed, pitch, or download the audio as an MP3 with one click.",
   "ការអានសៀវភៅ និងការស្តាប់ចំណេះដឹងថ្មីៗជារៀងរាល់ថ្ងៃ ជួយពង្រីកការគិត បង្កើនគំនិតច្នៃប្រឌិត និងផ្តល់នូវភាពស្ងប់ស្ងាត់ក្នុងចិត្ត។ សូមរីករាយជាមួយការស្តាប់របស់អ្នក!",
 ];
+
+// When running inside Capacitor native app, point API calls to your live Render URL
+const API_BASE =
+  window.SAMLENG_API_BASE ||
+  (window.location.protocol === "capacitor:" || window.location.protocol === "file:"
+    ? "https://samleng-ai-tts.onrender.com"
+    : "");
 
 const state = {
   uiLang: localStorage.getItem("tts_ui_lang") || "km",
@@ -413,7 +422,7 @@ async function speakNow() {
 
   setGenerating(true);
   try {
-    const res = await fetch("/api/tts", {
+    const res = await fetch(`${API_BASE}/api/tts`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -662,7 +671,7 @@ async function init() {
   applyTheme(state.theme);
   syncTuningUI();
   try {
-    const res = await fetch("/api/voices");
+    const res = await fetch(`${API_BASE}/api/voices`);
     const data = await res.json();
     state.voices = data.voices || [];
   } catch {
@@ -673,3 +682,28 @@ async function init() {
 }
 
 init();
+
+// PWA Service Worker & Install Button
+if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+let deferredInstallPrompt = null;
+const installAppBtn = $("installAppBtn");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installAppBtn) installAppBtn.classList.remove("hidden");
+});
+
+if (installAppBtn) {
+  installAppBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installAppBtn.classList.add("hidden");
+  });
+}

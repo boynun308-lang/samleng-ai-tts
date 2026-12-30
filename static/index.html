@@ -2,7 +2,14 @@
 <html lang="km" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="សំឡេង AI" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png" />
   <title>សំឡេង AI — កម្មវិធីអានអក្សរសំឡេងពីរោះ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +47,10 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="installAppBtn" class="icon-pill hidden" title="Install App on Phone/PC">
+          <span>📲</span>
+          <span data-i18n="installApp">ដំឡើង App</span>
+        </button>
         <button id="langToggle" class="icon-pill" title="Switch UI Language">
           <span class="pill-dot"></span>
           <span id="langToggleText">ខ្មែរ / EN</span>
